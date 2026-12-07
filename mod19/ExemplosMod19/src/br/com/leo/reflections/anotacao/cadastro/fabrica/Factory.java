@@ -1,4 +1,4 @@
-package br.com.rpires.reflections.anotacao.cadastro.fabrica;
+package br.com.leo.reflections.anotacao.cadastro.fabrica;
 
 /**
  * @author rodrigo.pires

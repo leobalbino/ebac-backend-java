@@ -1,4 +1,4 @@
-package br.com.rpires.reflections.anotacao.cadastro;
+package br.com.leo.reflections.anotacao.cadastro;
 
 import java.util.HashMap;
 import java.util.Map;

@@ -1,8 +1,8 @@
-package br.com.rpires.reflections.anotacao.cadastro.fabrica;
+package br.com.leo.reflections.anotacao.cadastro.fabrica;
 
 
-import br.com.rpires.reflections.anotacao.cadastro.domain.Persistente;
-import br.com.rpires.reflections.anotacao.cadastro.exception.DadosInvalidosException;
+import br.com.leo.reflections.anotacao.cadastro.domain.Persistente;
+import br.com.leo.reflections.anotacao.cadastro.exception.DadosInvalidosException;
 
 /**
  * @author rodrigo.pires

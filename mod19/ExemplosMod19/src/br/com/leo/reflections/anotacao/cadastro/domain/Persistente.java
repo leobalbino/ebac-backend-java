@@ -1,4 +1,4 @@
-package br.com.rpires.reflections.anotacao.cadastro.domain;
+package br.com.leo.reflections.anotacao.cadastro.domain;
 
 /**
  * @author rodrigo.pires

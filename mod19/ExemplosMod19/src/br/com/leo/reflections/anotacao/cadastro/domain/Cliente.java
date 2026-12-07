@@ -1,6 +1,6 @@
-package br.com.rpires.reflections.anotacao.cadastro.domain;
+package br.com.leo.reflections.anotacao.cadastro.domain;
 
-import br.com.rpires.reflections.anotacao.cadastro.anotacao.TipoChave;
+import br.com.leo.reflections.anotacao.cadastro.anotacao.TipoChave;
 
 import java.util.Objects;
 

@@ -1,0 +1,132 @@
+TAREFA MODULO 20 - EXPRESSOES LAMBDA
+
+O que e uma expressao lambda?
+
+Uma expressao lambda e uma forma curta de escrever uma funcao sem nome,
+que pode ser guardada numa variavel ou passada como parametro para um metodo,
+como se fosse um valor qualquer. Ela chegou no Java 8 e trouxe um pouco da
+programacao funcional para a linguagem.
+
+A sintaxe basica e:
+
+    (parametros) -> { corpo }
+
+Exemplo:
+
+    (a, b) -> a + b
+
+Isso quer dizer: "recebo a e b e devolvo a soma dos dois".
+
+
+Onde a lambda pode ser usada?
+
+A lambda so funciona no lugar de uma INTERFACE FUNCIONAL, ou seja, uma
+interface que tem apenas UM metodo abstrato. A lambda e a implementacao
+desse unico metodo. O Java ja traz varias prontas no pacote java.util.function:
+
+    - Consumer<T>       -> recebe um valor e nao retorna nada
+    - Supplier<T>       -> nao recebe nada e retorna um valor
+    - Function<T, R>    -> recebe um valor e retorna outro
+    - BiFunction<T,U,R> -> recebe dois valores e retorna um
+    - Predicate<T>      -> recebe um valor e retorna true/false
+
+Tambem da para criar a propria interface, de preferencia marcada com
+@FunctionalInterface para o compilador garantir que so existe um metodo.
+
+
+Qual a diferenca para o jeito "normal"?
+
+Antes do Java 8, para passar um comportamento para um metodo era preciso
+criar uma classe que implementasse a interface, ou usar uma classe anonima.
+Por exemplo, para somar dois numeros com IntBinaryOperator:
+
+Jeito tradicional (classe separada):
+
+    public class IntBinaryOperatorClass implements IntBinaryOperator {
+        @Override
+        public int applyAsInt(int left, int right) {
+            return left + right;
+        }
+    }
+
+    IntBinaryOperator ope = new IntBinaryOperatorClass();
+    ope.applyAsInt(1, 1);
+
+Jeito com classe anonima:
+
+    IntBinaryOperator ope = new IntBinaryOperator() {
+        @Override
+        public int applyAsInt(int a, int b) {
+            return a + b;
+        }
+    };
+
+Jeito com lambda:
+
+    IntBinaryOperator ope = (a, b) -> a + b;
+
+As tres fazem exatamente a mesma coisa, mas a lambda e muito mais curta e
+mostra so o que interessa, que e a logica (a + b). Todo o resto
+(nome da classe, @Override, nome do metodo, tipos) o compilador descobre
+sozinho pelo contexto.
+
+Outras diferencas que percebi:
+
+    - Um metodo normal pertence a uma classe e tem nome. A lambda nao tem nome
+      e pode ser criada na hora, dentro de outro metodo.
+    - A lambda pode ser passada como parametro, o que deixa os metodos mais
+      flexiveis: o mesmo metodo calcular() pode somar, subtrair ou
+      multiplicar, dependendo da lambda que eu passar.
+    - Dentro da lambda o "this" se refere a classe onde ela foi escrita. Numa
+      classe anonima o "this" e a propria classe anonima.
+    - A lambda so pode usar variaveis locais de fora que nao mudam de valor
+      (final ou "efetivamente final").
+
+
+Regras para escrever menos
+
+    - Com um parametro so, pode tirar os parenteses:  x -> x * 2
+    - Sem parametro, os parenteses sao obrigatorios:  () -> "Ola"
+    - Os tipos dos parametros podem ser omitidos:     (a, b) -> a + b
+    - Se o corpo tiver uma linha so, pode tirar as chaves e o return.
+    - Com mais de uma linha, precisa de chaves e de return (se tiver retorno).
+
+
+Referencia de metodo
+
+Quando a lambda so chama um metodo que ja existe, da para encurtar ainda mais
+com o operador "::".
+
+    lista.forEach(nome -> System.out.println(nome));
+    lista.forEach(System.out::println);   // mesma coisa
+
+
+Exemplos do dia a dia
+
+Percorrer uma lista:
+
+    List<String> nomes = Arrays.asList("Ana", "Leo", "Bia");
+    nomes.forEach(n -> System.out.println(n));
+
+Ordenar:
+
+    nomes.sort((n1, n2) -> n1.compareTo(n2));
+
+Criar uma thread:
+
+    new Thread(() -> System.out.println("Rodando em outra thread")).start();
+
+Filtrar com Stream (assunto que vem a seguir e usa muito lambda):
+
+    List<String> comL = nomes.stream()
+                             .filter(n -> n.startsWith("L"))
+                             .collect(Collectors.toList());
+
+
+Conclusao
+
+Pelo que entendi, a lambda nao faz nada que antes era impossivel: tudo dava
+para fazer com classes normais ou anonimas. A vantagem e escrever muito menos
+codigo, deixar o codigo mais legivel e poder tratar um comportamento
+(um "pedaco de logica") como se fosse um dado, passando ele de um metodo para
+outro. Isso e a base para usar as Streams e muitas APIs modernas do Java.

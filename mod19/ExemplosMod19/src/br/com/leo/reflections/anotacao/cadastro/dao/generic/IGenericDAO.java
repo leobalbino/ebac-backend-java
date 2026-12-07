@@ -1,7 +1,7 @@
-package br.com.rpires.reflections.anotacao.cadastro.dao.generic;
+package br.com.leo.reflections.anotacao.cadastro.dao.generic;
 
-import br.com.rpires.reflections.anotacao.cadastro.domain.Persistente;
-import br.com.rpires.reflections.anotacao.cadastro.exception.TipoChaveNaoEncontradaException;
+import br.com.leo.reflections.anotacao.cadastro.domain.Persistente;
+import br.com.leo.reflections.anotacao.cadastro.exception.TipoChaveNaoEncontradaException;
 
 import java.util.Collection;
 

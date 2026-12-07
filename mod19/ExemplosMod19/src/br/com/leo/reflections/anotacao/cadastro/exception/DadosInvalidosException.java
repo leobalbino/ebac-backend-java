@@ -1,4 +1,4 @@
-package br.com.rpires.reflections.anotacao.cadastro.exception;
+package br.com.leo.reflections.anotacao.cadastro.exception;
 
 /**
  * @author rodrigo.pires

@@ -1,4 +1,4 @@
-package br.com.rpires.reflections;
+package br.com.leo.reflections;
 
 /**
  * @author rodrigo.pires
